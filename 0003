@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { ShieldCheck, MapPin, Laptop, Bell, ArrowRight, LockKeyhole } from "lucide-react";
+
+export default function Home() {
+  return <main className="shell">
+    <header className="topbar"><Link className="brand" href="/">TRACEGUARD <span>AI</span></Link><nav className="nav"><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><Link className="button secondary" href="/login">Sign in</Link></header>
+    <section className="hero"><div className="eyebrow">Device security, made clear</div><h1>Track your devices.<br/><span style={{color:"#58b4ff"}}>Protect what matters.</span></h1><p>One secure dashboard for devices you own or are authorized to manage. Connect a device, approve location sharing, and see its latest available status.</p><div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:24}}><Link className="button" href="/signup">Create free account <ArrowRight size={17}/></Link><Link className="button secondary" href="/login">Open dashboard</Link></div></section>
+    <section id="features" className="grid">
+      <article className="card"><MapPin color="#58b4ff"/><h3>Permission-based location</h3><p className="muted">View device location only after its owner grants permission and location services are available.</p></article>
+      <article className="card"><Laptop color="#58b4ff"/><h3>Device management</h3><p className="muted">Register Android, Windows and Linux devices and manage their pairing status.</p></article>
+      <article className="card"><Bell color="#58b4ff"/><h3>Lost-device awareness</h3><p className="muted">Keep last-seen details and security events together in one place.</p></article>
+    </section>
+    <section id="how" className="card" style={{marginTop:18}}><h2>How it works</h2><div className="grid"><div><b>01. Create an account</b><p className="muted">Verify your email to protect your account.</p></div><div><b>02. Pair your device</b><p className="muted">Approve pairing on the device you own.</p></div><div><b>03. Share location</b><p className="muted">Grant location permission and manage it any time.</p></div></div></section>
+    <section id="privacy" className="notice" style={{marginTop:18}}><LockKeyhole size={18} style={{verticalAlign:"middle",marginRight:8}}/>TraceGuard cannot locate a device from an email address alone. It never enables hidden tracking. Each device must be paired and location sharing must be approved by its owner.</section>
+    <footer className="footer">© {new Date().getFullYear()} TraceGuard AI. Track responsibly.</footer>
+  </main>;
+}

@@ -1,0 +1,11 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+
+export default function AuthForm({mode}:{mode:"login"|"signup"}) {
+  const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(""); const router=useRouter();
+  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");try{const sb=createClient();const result=mode==="signup"?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(mode==="signup"&&!result.data.session){setMessage("Check your email for the verification link, then sign in.");}else router.push("/dashboard");}catch(err){setMessage(err instanceof Error?err.message:"Authentication failed.");}finally{setBusy(false);}}
+  return <section className="card form"><Link className="brand" href="/">TRACEGUARD <span>AI</span></Link><h1>{mode==="login"?"Welcome back":"Create your account"}</h1><p className="muted">Secure access to devices you are authorized to manage.</p><form onSubmit={submit}><div className="field"><label>Email address</label><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></div><div className="field"><label>Password (minimum 8 characters)</label><input type="password" required minLength={8} autoComplete={mode==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)}/></div><button className="button" disabled={busy} style={{width:"100%"}}>{busy?"Please wait…":mode==="login"?"Sign in":"Create account"}</button></form>{message&&<p className="muted">{message}</p>}<p className="muted">{mode==="login"?"New to TraceGuard? ":"Already registered? "}<Link style={{color:"#67baff"}} href={mode==="login"?"/signup":"/login"}>{mode==="login"?"Create an account":"Sign in"}</Link></p><Link className="muted" href="/">← Back to home</Link></section>;
+}
